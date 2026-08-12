@@ -1,0 +1,58 @@
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index Page</title>
+</head>
+<body>
+    <h1>This is Index Page.</h1>
+    @Html.Partial("_PartialView")
+
+    @{
+        for(int i = 1; i<=5; i++){
+            <h3 style="color:red;">This is razor @i</h3>
+        }
+
+        var price = 45;
+
+        if (@price > 30)
+        {
+        <h3>Price is Higher than 30.</h3>
+        }
+        else if (@price == 30)
+        {
+        <h3>Price is Equal to 30.</h3>
+        }
+        else
+        {
+        <h3>Price is Lower than 30.</h3>
+        }
+
+        var Days = DateTime.Now.DayOfWeek.ToString();
+        switch (Days)
+        {
+        case "Sunday": <strong>Its Holiday</strong>
+        break;
+        case "Monday": <strong>Oh no! It's Monday Again</strong>
+        break;
+        case "Tuesday": <strong>Go to Work. It's Tuesday</strong>
+        break;
+        case "Wednesday": <strong>Continue to Work. It's Wednesday</strong>
+        break;
+        case "Thursday": <strong>Continue to Work. It's Thursday</strong>
+        break;
+        case "Friday": <strong>Yeah! It's Friday.</strong>
+        break;
+        case "Saturday": <strong>Hurreyy... It's Saturday.</strong>
+        break;
+        default: <strong>Its Mystrious. I don't know the day name.</strong>
+        break;
+        }
+    }
+</body>
+</html>
